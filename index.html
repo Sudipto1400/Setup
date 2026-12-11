@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TeleDrive Web SUDIPTO18 ব্যবহার নির্দেশিকা</title>
+<meta name="claude:search" content="Animated, interactive Bengali user guide for TeleDrive Web, a tool that turns Telegram into personal cloud storage. Tap-to-check login and upload steps with a progress bar and confetti, a button explainer, light and dark theme. Looks like a playful sky-blue cloud app guide.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#dff0fc;--card:rgba(255,255,255,.8);--tx:#12263a;--mut:#4f677d;--blue:#1d7fd1;--teal:#13b9a6;--sun:#ffb648;--note:#fff1d6;--line:rgba(29,127,209,.2);--b1:#7cc4ff;--b2:#9af0e0;--b3:#ffd9a0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1622;--card:rgba(23,39,55,.82);--tx:#e8f1f8;--mut:#9fb6ca;--blue:#3a9be8;--note:#3a2f17;--line:rgba(58,155,232,.28);--b1:#1b5a96;--b2:#0e6b63;--b3:#6b4a14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1622;--card:rgba(23,39,55,.82);--tx:#e8f1f8;--mut:#9fb6ca;--blue:#3a9be8;--note:#3a2f17;--line:rgba(58,155,232,.28);--b1:#1b5a96;--b2:#0e6b63;--b3:#6b4a14;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.75 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;overflow-x:hidden;transition:background .5s,color .5s}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.7;z-index:-1;pointer-events:none}
+.bl1{width:340px;height:340px;background:var(--b1);top:-80px;left:-90px;animation:drift1 14s ease-in-out infinite}
+.bl2{width:300px;height:300px;background:var(--b2);top:38%;right:-110px;animation:drift2 17s ease-in-out infinite}
+.bl3{width:320px;height:320px;background:var(--b3);bottom:-100px;left:10%;animation:drift1 19s ease-in-out infinite reverse}
+@keyframes drift1{50%{transform:translate(70px,90px) scale(1.2)}}
+@keyframes drift2{50%{transform:translate(-80px,-70px) scale(.85)}}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 auto;max-width:640px;padding:10px 16px 6px;display:flex;align-items:center;gap:10px}
+#bar .trk{flex:1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+#fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--sun));background-size:200% 100%;animation:flow 2s linear infinite;transition:width .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes flow{to{background-position:-200% 0}}
+#cnt{font-size:.9rem;font-weight:700;color:var(--blue);min-width:92px;text-align:right}
+#theme{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);font-size:1.2rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);transition:transform .5s}
+#theme:hover{transform:rotate(180deg) scale(1.1)}
+main{max-width:640px;margin:auto;padding:6px 16px 50px}
+header{text-align:center;padding:10px 0 6px}
+.stage{position:relative;width:240px;height:200px;margin:0 auto}
+.ring{position:absolute;left:50%;top:48%;width:120px;height:120px;margin:-60px;border-radius:50%;border:3px solid var(--blue);opacity:0;animation:ping 3.6s ease-out infinite}
+.r2{animation-delay:1.8s}
+@keyframes ping{0%{transform:scale(.7);opacity:.6}100%{transform:scale(2.3);opacity:0}}
+.cloud{position:absolute;left:50%;top:50%;width:170px;margin:-72px 0 0 -85px;filter:drop-shadow(0 14px 18px rgba(29,127,209,.35));animation:bob 4s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-2deg)}}
+.cloud:active{animation:boing .5s}
+@keyframes boing{40%{transform:scale(1.25,.8)}70%{transform:scale(.9,1.15)}}
+.fly{position:absolute;left:50%;top:50%;font-size:1.9rem;opacity:0;animation:fly 4.8s ease-in infinite;animation-delay:var(--d)}
+@keyframes fly{0%{transform:translate(var(--x),var(--y)) scale(1.1) rotate(-20deg);opacity:0}15%{opacity:1}75%{transform:translate(-14px,-6px) scale(.35) rotate(15deg);opacity:1}100%{transform:translate(-14px,-6px) scale(.1);opacity:0}}
+h1{font-size:1.7rem;line-height:1.45;margin:6px 0 4px;background:linear-gradient(100deg,var(--blue),var(--teal),var(--sun),var(--blue));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.glass{background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:14px 18px;box-shadow:0 8px 26px rgba(20,60,100,.12);margin:12px 0;transition:transform .35s,box-shadow .35s}
+.glass:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,60,100,.2)}
+.hello{position:relative;border-bottom-left-radius:4px;min-height:96px}
+.dots{position:absolute;left:18px;top:18px;display:flex;gap:6px;animation:gone .3s 1.6s forwards}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--blue);animation:hop .9s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes hop{50%{transform:translateY(-8px);opacity:.5}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+.hello .msg{opacity:0;animation:pop .5s 1.7s forwards}
+@keyframes pop{0%{opacity:0;transform:scale(.9) translateY(10px)}100%{opacity:1;transform:none}}
+.url{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.url a{flex:1;min-width:200px;word-break:break-all}
+button.btn{border:0;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));cursor:pointer;box-shadow:0 6px 16px rgba(29,127,209,.4);transition:transform .2s,box-shadow .2s}
+button.btn:hover{transform:translateY(-2px) scale(1.05)}
+button.btn:active{transform:scale(.94)}
+.lock{display:inline-block;cursor:pointer;font-size:1.5rem;transition:transform .3s}
+.lock.shake{animation:shake .5s}
+@keyframes shake{25%{transform:rotate(-18deg) scale(1.3)}50%{transform:rotate(14deg) scale(1.3)}75%{transform:rotate(-8deg)}}
+h2{font-size:1.25rem;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+h2 .ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--teal));font-size:1.3rem;animation:tilt 3.4s ease-in-out infinite}
+@keyframes tilt{50%{transform:rotate(-9deg) scale(1.08)}}
+.hint{color:var(--mut);font-size:.85rem;margin:0 0 6px 4px}
+ol{list-style:none;padding:0;margin:8px 0;counter-reset:s;position:relative}
+ol::before{content:"";position:absolute;left:30px;top:20px;bottom:20px;width:3px;border-radius:3px;background:var(--line)}
+ol li.glass{counter-increment:s;position:relative;padding:12px 16px 12px 66px;margin:0 0 12px;min-height:60px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;outline:0}
+ol li.glass::before{content:counter(s,bengali);position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:36px;font-weight:700;box-shadow:0 0 0 0 var(--blue);animation:beat 2.6s infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(29,127,209,.5)}70%,100%{box-shadow:0 0 0 12px rgba(29,127,209,0)}}
+ol li:focus-visible{box-shadow:0 0 0 3px var(--teal)}
+ol li.done{background:linear-gradient(135deg,rgba(19,185,166,.22),var(--card))}
+ol li.glass.done::before{content:"✓";background:var(--teal);animation:tick .6s}
+ol li.done span{opacity:.6;text-decoration:line-through;text-decoration-color:var(--teal)}
+ol li.done a,ol li.done b{text-decoration:none}
+@keyframes tick{0%{transform:scale(.3) rotate(-90deg)}60%{transform:scale(1.4) rotate(10deg)}100%{transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.tile{border:2px solid transparent;border-radius:18px;padding:12px 4px 8px;background:var(--card);text-align:center;cursor:pointer;font:inherit;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile em{display:block;font-style:normal;font-size:1.7rem;line-height:1.3;transition:transform .3s}
+.tile small{font-size:.78rem;color:var(--mut)}
+.tile:hover em{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(-14deg) scale(1.2)}75%{transform:rotate(14deg) scale(1.2)}}
+.tile.on{border-color:var(--blue);transform:translateY(-5px);box-shadow:0 12px 24px rgba(29,127,209,.35)}
+.tile:focus-visible{outline:3px solid var(--teal)}
+#say{border-radius:18px;border-top-left-radius:4px;padding:14px 18px;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-weight:500;min-height:64px}
+#say.p{animation:pop .45s}
+.note{background:var(--note);border-radius:18px;padding:14px 18px;margin:14px 0}
+footer{text-align:center;color:var(--mut);margin-top:34px}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pills a{text-decoration:none;color:#fff;background:var(--blue);padding:6px 18px;border-radius:999px;font-weight:700;transition:transform .25s,background .25s}
+.pills a:nth-child(2){background:#2b3a4a}.pills a:nth-child(3){background:#e0463c}
+.pills a:hover{transform:translateY(-4px) rotate(-3deg) scale(1.08)}
+a{color:var(--blue)}
+.rv{opacity:1}
+html.js .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.3,1.2);transition-delay:var(--rd,0s)}
+html.js .rv.in{opacity:1;transform:none}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:#12263a;color:#fff;padding:10px 20px;border-radius:999px;z-index:50;transition:transform .5s cubic-bezier(.3,1.5,.5,1);font-weight:700;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.sp{position:fixed;pointer-events:none;z-index:40;font-size:1.1rem;animation:spark .8s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg);opacity:0}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
+@media (max-width:420px){.tiles{grid-template-columns:repeat(4,1fr);gap:6px}.tile small{font-size:.7rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="blob bl1"></div><div class="blob bl2"></div><div class="blob bl3"></div>
+<canvas id="cf"></canvas>
+<div id="bar"><div class="trk"><div id="fill"></div></div><span id="cnt">০ / ৯ ধাপ</span><button id="theme" aria-label="থিম বদলাও">🌙</button></div>
+<main>
+<header>
+  <div class="stage">
+    <div class="ring"></div><div class="ring r2"></div>
+    <span class="fly" style="--x:-110px;--y:-60px;--d:0s">🖼️</span>
+    <span class="fly" style="--x:110px;--y:-50px;--d:.9s">🎬</span>
+    <span class="fly" style="--x:-100px;--y:60px;--d:1.8s">📄</span>
+    <span class="fly" style="--x:105px;--y:65px;--d:2.7s">🎵</span>
+    <span class="fly" style="--x:0;--y:-95px;--d:3.6s">📁</span>
+    <svg class="cloud" id="cloud" viewBox="0 0 120 90" aria-label="ক্লাউড">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5db5ff"/><stop offset="1" stop-color="#1d7fd1"/></linearGradient></defs>
+      <path fill="url(#g)" d="M32 74a22 22 0 0 1-3-43 28 28 0 0 1 54-5 24 24 0 0 1 9 48z"/>
+      <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M60 64V38m-11 10 11-11 11 11"/>
+    </svg>
+  </div>
+  <h1>TeleDrive Web SUDIPTO18<br>ব্যবহার নির্দেশিকা</h1>
+</header>
+
+<div class="glass hello rv"><div class="dots"><i></i><i></i><i></i></div><div class="msg"><b>প্রিয় বন্ধু, স্বাগতম! <span class="wave">👋</span> 🎉</b><br>এই অ্যাপ দিয়ে তুমি নিজের Telegram-কে ব্যক্তিগত ক্লাউড স্টোরেজের মতো ব্যবহার করতে পারবে। নিচের ধাপগুলো দেখে শুরু করো।</div></div>
+
+<div class="glass url rv" style="--rd:.1s">
+  <span>ওয়েবসাইট:</span> <a href="https://teledrive-web.onrender.com/"><b>teledrive-web.onrender.com</b></a>
+  <button class="btn" id="copy">কপি করো</button>
+</div>
+
+<div class="glass rv" style="--rd:.15s"><span class="lock" id="lock">🔒</span> <b>তোমার তথ্য কোথায় থাকে</b><br>তোমার ফাইল তোমার নিজের Telegram অ্যাকাউন্টেই থাকে। অ্যাপ ব্যবহারের সময় এর সার্ভার তোমার হয়ে Telegram-এ সংযোগ করে, তবে ফাইল বা পাসওয়ার্ড স্থায়ীভাবে জমা রাখে না। <b>⏻</b> চাপলে লগআউট হয়ে যায়।</div>
+
+<h2 class="rv"><span class="ic">🔑</span>লগইন করো</h2>
+<p class="hint rv">ধাপ শেষ হলে ধাপের ওপর ট্যাপ করে ✓ দাও</p>
+<ol>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><a href="https://my.telegram.org">my.telegram.org</a> খুলে ফোন নম্বর দিয়ে ঢোকো।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><b>API development tools</b> থেকে API ID ও API Hash নাও।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span>TeleDrive-এ API ID, API Hash আর ফোন নম্বর (+8801...) দাও।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><b>কোড পাঠাও</b> চাপো, তারপর Telegram-এ আসা কোড বসাও। 2FA থাকলে পাসওয়ার্ড দাও।</span></li>
+</ol>
+
+<h2 class="rv"><span class="ic">⭐</span>Saved Messages খোলো</h2>
+<ol>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span>উপরের বাম কোণে <b>☰</b> চাপো।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><b>⭐ Saved Messages</b> বেছে নাও। এটা তোমার নিজের ব্যক্তিগত জায়গা।</span></li>
+</ol>
+
+<h2 class="rv"><span class="ic">⬆️</span>ফাইল রাখো</h2>
+<ol>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><b>⬆️</b> চাপো।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span><b>ফাইল আপলোড</b> বেছে ফাইল সিলেক্ট করো (প্রতিটি সর্বোচ্চ 200 MB)।</span></li>
+  <li class="glass rv" tabindex="0" role="checkbox" aria-checked="false"><span>নিশ্চিত করো, তারপর শেষ হওয়া পর্যন্ত অপেক্ষা করো।</span></li>
+</ol>
+
+<h2 class="rv"><span class="ic">🧭</span>কোন বাটনে কী হয়</h2>
+<p class="hint rv">যেকোনো বাটনে ট্যাপ করো</p>
+<div class="tiles rv" id="tiles">
+  <button class="tile on" data-t="📁 ফাইল: ফোল্ডার আকারে দেখা যায়।"><em>📁</em><small>ফাইল</small></button>
+  <button class="tile" data-t="🖼️ গ্যালারি: সব ছবি এক জায়গায়।"><em>🖼️</em><small>গ্যালারি</small></button>
+  <button class="tile" data-t="🎬 ভিডিও: সব ভিডিও এক জায়গায়।"><em>🎬</em><small>ভিডিও</small></button>
+  <button class="tile" data-t="📄 অন্যান্য: অডিও, PDF ও অন্য ফাইল।"><em>📄</em><small>অন্যান্য</small></button>
+  <button class="tile" data-t="⋮ মেনু: ডাউনলোড, শেয়ার, নাম বদল, সরানো, স্থায়ীভাবে ডিলেট।"><em>⋮</em><small>মেনু</small></button>
+  <button class="tile" data-t="🎨 থিম ও রং বদল করা যায়।"><em>🎨</em><small>থিম</small></button>
+  <button class="tile" data-t="EN/বাং: ভাষা বদল করা যায়।"><em>🌐</em><small>EN/বাং</small></button>
+  <button class="tile" data-t="⏻ লগআউট: অ্যাকাউন্ট থেকে বেরিয়ে যাও।"><em>⏻</em><small>লগআউট</small></button>
+</div>
+<div id="say" class="rv">📁 ফাইল: ফোল্ডার আকারে দেখা যায়।</div>
+
+<footer class="rv">
+  <p>তৈরি করেছেন <b>সুদিপ্ত কুমার সরকার</b><br>পিটেক ১৮ তম ব্যাচ</p>
+  <div class="pills"><a href="https://www.facebook.com/sudipto.ABC">Facebook</a><a href="https://github.com/Sudipto1400">GitHub</a><a href="https://youtube.com/@rainbow-rs-bd">YouTube</a></div>
+</footer>
+</main>
+<div id="toast"></div>
+<script>
+document.documentElement.classList.add('js');
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2400)}
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv').forEach(function(e,i){if(!e.style.getPropertyValue('--rd'))e.style.setProperty('--rd',(i%3)*.08+'s');io.observe(e)});
+/* theme */
+var root=document.documentElement,tb=$('#theme');
+function dark(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+function icon(){tb.textContent=dark()?'☀️':'🌙'}icon();
+tb.onclick=function(){root.dataset.theme=dark()?'light':'dark';icon()};
+/* steps + progress */
+var steps=$$('ol li'),total=steps.length;
+function upd(){var d=steps.filter(function(l){return l.classList.contains('done')}).length;$('#fill').style.width=(d/total*100)+'%';$('#cnt').textContent=bn(d)+' / '+bn(total)+' ধাপ';return d}
+function flip(li){li.classList.toggle('done');li.setAttribute('aria-checked',li.classList.contains('done'));var d=upd();if(d===total&&li.classList.contains('done')){confetti();toast('🎉 অভিনন্দন! সব ধাপ শেষ')}}
+steps.forEach(function(li){li.addEventListener('click',function(e){if(e.target.closest('a'))return;flip(li)});li.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip(li)}})});
+upd();
+/* copy */
+$('#copy').onclick=function(){var u='https://teledrive-web.onrender.com/';function ok(){toast('✅ লিংক কপি হয়েছে')}
+try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}
+function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('লিংকটি চেপে ধরে কপি করো')}t.remove()}};
+/* lock */
+$('#lock').onclick=function(){var l=this;l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');l.textContent=l.textContent==='🔒'?'🔓':'🔒';toast(l.textContent==='🔒'?'ফাইল সুরক্ষিত, তোমার Telegram-এই আছে':'শুধু ব্যবহারের সময় সংযোগ হয়')};
+/* tiles */
+$$('.tile').forEach(function(t){t.onclick=function(){$$('.tile').forEach(function(x){x.classList.remove('on')});t.classList.add('on');var s=$('#say');s.textContent=t.dataset.t;s.classList.remove('p');void s.offsetWidth;s.classList.add('p')}});
+/* cloud tap */
+$('#cloud').onclick=function(){burst(innerWidth/2,$('#cloud').getBoundingClientRect().top+60,14,['📁','🖼️','🎬','✨','📄'])};
+/* click sparkles */
+function burst(x,y,n,set){for(var i=0;i<n;i++){var s=document.createElement('span');s.className='sp';s.textContent=set[i%set.length];var a=Math.random()*6.28,r=40+Math.random()*60;s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');document.body.appendChild(s);setTimeout(function(e){e.remove()},900,s)}}
+addEventListener('pointerdown',function(e){if(e.target.closest('#cloud'))return;burst(e.clientX,e.clientY,6,['✨','💙','⭐'])});
+/* confetti */
+function confetti(){var c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;var cols=['#1d7fd1','#13b9a6','#ffb648','#ff6b8a','#fff'],p=[];for(var i=0;i<160;i++)p.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,w:6+Math.random()*6,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%5]});
+var f=0;(function t(){x.clearRect(0,0,c.width,c.height);p.forEach(function(q){q.vy+=.4;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-q.w/2,-q.h/2,q.w,q.h);x.restore()});if(++f<160)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+/* tilt on hello card */
+$$('.hello,.url').forEach(function(el){el.addEventListener('pointermove',function(e){var b=el.getBoundingClientRect();el.style.transform='perspective(600px) rotateX('+((e.clientY-b.top)/b.height-.5)*-8+'deg) rotateY('+((e.clientX-b.left)/b.width-.5)*8+'deg)'});el.addEventListener('pointerleave',function(){el.style.transform=''})});
+</script>
+</body>
+</html>
